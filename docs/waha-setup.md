@@ -20,7 +20,7 @@ Solo contesta en chats privados. No contesta en grupos, canales ni estados, ni a
 Cliente ──"Intelite"──▶ WhatsApp de Rodolfo (sesión "rsm" en WAHA)
                                    │ webhook firmado (HMAC-SHA512)
                                    ▼
-            https://el-medio-de-medios.vercel.app/api/waha/webhook
+            https://catalogo-intelite.vercel.app/api/waha/webhook
                                    │ POST /api/sendText (X-Api-Key)
                                    ▼
                  WAHA ──respuesta──▶ Cliente
@@ -34,7 +34,7 @@ Código: [`lib/waha.ts`](../lib/waha.ts) y [`app/api/waha/webhook/route.ts`](../
 
 La sesión `rsm` del WAHA de la empresa (`http://216.250.252.51:3000`) está **vinculada a la línea "RSM Intelite", +52 56 3160 5861**. Esa es la línea a la que mandan los botones de contacto de Rodolfo en la landing; el número personal 55 5107 5025 ya no se usa. El webhook de la sesión apunta a producción con firma HMAC. Faltan estos pasos:
 
-1. **Vercel** (proyecto `el-medio-de-medios`, *Settings → Environment Variables*, en Production): agrega `WAHA_URL`, `WAHA_API_KEY` y `WAHA_WEBHOOK_SECRET` con los mismos valores que `.env.local`, y `WAHA_SESSIONS=rsm`.
+1. **Vercel** (proyecto `intelite`, dominio `catalogo-intelite.vercel.app`: *Settings → Environment Variables*, en Production): agrega `WAHA_URL`, `WAHA_API_KEY` y `WAHA_WEBHOOK_SECRET` con los mismos valores que `.env.local`, y `WAHA_SESSIONS=rsm`.
 2. **Deploy:** haz push a `main` (Vercel despliega solo) o un Redeploy si el código ya está arriba.
 3. **Vincular** (ya hecho; repetir solo si la sesión se desvincula): con el cel de la línea RSM Intelite enfrente, corre `./scripts/waha-link.sh rsm`. Se abre el QR y se escanea en *WhatsApp → Ajustes → Dispositivos vinculados → Vincular un dispositivo*. El script avisa cuando queda `WORKING`.
 4. **Probar:** desde otro cel, mándale "Intelite" a la línea RSM Intelite, +52 56 3160 5861. En Vercel → Logs debe salir `[waha] replied via "rsm"`.
@@ -46,7 +46,7 @@ La sesión `rsm` del WAHA de la empresa (`http://216.250.252.51:3000`) está **v
 
 ## 1. Variables de entorno
 
-Configúralas en Vercel (proyecto **el-medio-de-medios**, en *Settings → Environment Variables*) y en `.env.local` para desarrollo:
+Configúralas en Vercel (proyecto **intelite**, dominio `catalogo-intelite.vercel.app`: *Settings → Environment Variables*) y en `.env.local` para desarrollo:
 
 | Variable | Qué es |
 |---|---|
@@ -64,7 +64,7 @@ Después de cambiar variables en Vercel, haz un **Redeploy** para que tomen efec
 1. Entra al dashboard (`<WAHA_URL>/dashboard`) y conecta el servidor con su API key.
 2. **Sessions → Start New**. Nombre: `rsm` para Rodolfo (o `gdn` para pruebas con el cel de Gilberto).
 3. En **Configuration → Webhooks → Add**:
-   - **URL:** `https://el-medio-de-medios.vercel.app/api/waha/webhook`
+   - **URL:** `https://catalogo-intelite.vercel.app/api/waha/webhook`
    - **Events:** solo `message`
    - **HMAC key:** el mismo valor de `WAHA_WEBHOOK_SECRET`
    - **Retries:** `constant`, 2 segundos, 3 intentos (sugerido)
@@ -89,7 +89,7 @@ curl -X POST "$WAHA_URL/api/sessions" \
     "name": "rsm",
     "config": {
       "webhooks": [{
-        "url": "https://el-medio-de-medios.vercel.app/api/waha/webhook",
+        "url": "https://catalogo-intelite.vercel.app/api/waha/webhook",
         "events": ["message"],
         "hmac": { "key": "'"$WAHA_WEBHOOK_SECRET"'" },
         "retries": { "policy": "constant", "delaySeconds": 2, "attempts": 3 }
