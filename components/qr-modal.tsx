@@ -18,9 +18,12 @@ interface QRModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
+/** Where the QR code points. Shown and copied below the code. */
+const CATALOG_URL = "https://catalogo-intelite.vercel.app/";
+const CATALOG_LABEL = "CATALOGO.INTELICAST";
+
 export default function QRModal({ open, onOpenChange }: QRModalProps) {
   const [copied, setCopied] = useState(false);
-  const currentUrl = typeof window !== "undefined" ? window.location.href : "";
 
   const downloadQR = () => {
     const link = document.createElement("a");
@@ -49,7 +52,7 @@ export default function QRModal({ open, onOpenChange }: QRModalProps) {
 
   const copyUrl = async () => {
     try {
-      await navigator.clipboard.writeText(currentUrl);
+      await navigator.clipboard.writeText(CATALOG_URL);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (error) {
@@ -93,6 +96,14 @@ export default function QRModal({ open, onOpenChange }: QRModalProps) {
                   className="h-64 w-64"
                   priority
                 />
+                <a
+                  href={CATALOG_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 block text-center text-lg font-bold tracking-wide text-primary hover:underline"
+                >
+                  {CATALOG_LABEL}
+                </a>
               </div>
             </div>
           </motion.div>
@@ -105,9 +116,14 @@ export default function QRModal({ open, onOpenChange }: QRModalProps) {
             transition={{ delay: 0.2 }}
           >
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs text-muted-foreground flex-1 break-all font-mono">
-                {currentUrl}
-              </p>
+              <a
+                href={CATALOG_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs text-muted-foreground flex-1 break-all font-mono hover:underline"
+              >
+                {CATALOG_URL}
+              </a>
               <Button
                 size="sm"
                 variant="ghost"
